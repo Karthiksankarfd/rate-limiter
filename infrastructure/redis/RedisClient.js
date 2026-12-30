@@ -15,7 +15,8 @@ export async function connectToRedis(){
         await redis.set('connectedon', Date.now().toLocaleString());
         console.log("REDIS CONNECTION ESTABLISHED")
     }catch(e){
-        next(e);
+        console.error("REDIS CONNECTION FAILED:", e);
+        throw e;
     }
 }
 
